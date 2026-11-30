@@ -76,6 +76,13 @@ tokens, so every component inside it follows along.
 Motion respects `prefers-reduced-motion`, and the cursor-tilt on the hero is skipped
 on touch devices.
 
+## Deploying
+
+The site is hosted on Netlify, which builds every push and every pull request.
+`netlify.toml` holds the build command, the publish folder (`dist`) and the Node
+version; `.nvmrc` pins the same Node version for local use. The toolchain needs
+Node 20.19+ or 22.12+.
+
 ## Spotify "now playing" card
 
 The contact band shows a live now-playing vinyl card. It polls `/api/now-playing`
