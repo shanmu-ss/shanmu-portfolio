@@ -1,0 +1,233 @@
+/* The closing band inverts the palette: every token-driven component
+   inside it (headings, buttons, links, now-playing card) follows along. */
+.contact {
+  --ink: #f1e9da;
+  --ink-2: #d3cabb;
+  --ink-3: #a59c8c;
+  --ink-4: #6f685d;
+  --paper: #15130f;
+  --surface: #1e1b16;
+  --line: rgba(241, 233, 218, 0.18);
+  --shade: #38332b;
+  --shade-soft: #2e2a23;
+
+  padding-bottom: 0;
+  background: var(--paper);
+  color: var(--ink);
+}
+.contact ::selection {
+  background: #f1e9da;
+  color: #15130f;
+}
+.contact__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(36px, 6vw, 88px);
+}
+.contact__pitch {
+  max-width: 52ch;
+  font-size: clamp(15px, 1.35vw, 18px);
+  line-height: 1.65;
+  color: var(--ink-2);
+}
+.contact__email {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  margin-top: clamp(26px, 3.4vw, 40px);
+}
+.contact__email a {
+  font: 500 clamp(24px, 3.5vw, 42px) / 1.15 var(--serif);
+  overflow-wrap: anywhere;
+  transition: opacity 0.2s ease;
+}
+.contact__email a:hover {
+  opacity: 0.6;
+}
+.contact__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 28px;
+  margin-top: clamp(24px, 3vw, 34px);
+}
+.contact__beyond {
+  font: 400 clamp(17px, 1.6vw, 20px) / 1.45 var(--serif);
+  color: var(--ink-2);
+}
+
+/* ---------- Now playing ---------- */
+.np {
+  display: flex;
+  align-items: center;
+  gap: clamp(18px, 2.4vw, 26px);
+  margin-top: 22px;
+  padding: clamp(18px, 2.4vw, 24px);
+  border: 1px solid var(--line);
+}
+.np__body {
+  flex: 1;
+  min-width: 0;
+}
+.np__status {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font: 400 11px/1.3 var(--mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+.np__idle {
+  margin-top: 10px;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--ink-2);
+}
+.np__title {
+  margin-top: 8px;
+  font: 500 clamp(18px, 1.9vw, 22px) / 1.25 var(--serif);
+}
+.np__title a:hover {
+  opacity: 0.6;
+}
+.np__artist {
+  margin-top: 5px;
+  font: 400 12px/1.4 var(--mono);
+  letter-spacing: 0.02em;
+  color: var(--ink-3);
+}
+.np__progress {
+  margin-top: 14px;
+}
+.np__bar {
+  position: relative;
+  height: 2px;
+  background: var(--line);
+}
+.np__bar > div {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: var(--ink);
+}
+.np__times {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 6px;
+  font: 400 10px/1 var(--mono);
+  color: var(--ink-3);
+}
+.np__dot {
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #1db954;
+  animation: np-pulse 1.6s ease-in-out infinite;
+}
+@keyframes np-pulse {
+  50% {
+    opacity: 0.35;
+  }
+}
+.np__eq {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 12px;
+}
+.np__eq span {
+  width: 3px;
+  height: 3px;
+  background: var(--ink);
+  animation: np-eq 1s ease-in-out infinite;
+}
+.np__eq span:nth-child(2) {
+  animation-delay: 0.25s;
+}
+.np__eq span:nth-child(3) {
+  animation-delay: 0.5s;
+}
+.np__eq span:nth-child(4) {
+  animation-delay: 0.12s;
+}
+@keyframes np-eq {
+  50% {
+    height: 12px;
+  }
+}
+
+.vinyl {
+  position: relative;
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: clamp(88px, 9vw, 112px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: repeating-radial-gradient(circle, #1c1915 0 2px, #2c2822 2px 4px);
+  box-shadow:
+    0 0 0 1px rgba(241, 233, 218, 0.16),
+    0 18px 40px -18px #000;
+}
+.vinyl img,
+.vinyl__label {
+  width: 44%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  object-fit: cover;
+}
+.vinyl__label {
+  /* blank record label until there's album art */
+  background: #f1e9da;
+  box-shadow: inset 0 0 0 5px #f1e9da, inset 0 0 0 6px #c4b9a4;
+}
+.vinyl::after {
+  /* spindle hole */
+  content: '';
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #15130f;
+  box-shadow: 0 0 0 1px #8f8676;
+}
+.vinyl.is-spinning {
+  animation: vinyl-spin 3.2s linear infinite;
+}
+@keyframes vinyl-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ---------- Footer ---------- */
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 24px;
+  margin-top: var(--section-y);
+  padding-block: 26px;
+  border-top: 1px solid var(--line);
+  font: 600 11.5px/1.4 var(--sans);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+.footer a {
+  color: var(--ink);
+  transition: opacity 0.2s ease;
+}
+.footer a:hover {
+  opacity: 0.6;
+}
+
+@media (max-width: 900px) {
+  .contact__grid {
+    grid-template-columns: 1fr;
+  }
+}
