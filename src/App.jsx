@@ -1,35 +1,25 @@
-import './App.css'
-import EmployeeComponent from './components/EmployeeComponent'
-import FooterComponent from './components/FooterComponent'
-import ListEmployeeComponents from './components/ListEmployeeComponents'
-import { BrowserRouter, Routes, Route, Router } from 'react-router-dom'
-import HomePortfolio from './components/HomePortfolio'
-import HomeHeader from './components/HomeHeader'
-import Home from './components/Layouts/Home.jsx';
+import { useRef } from 'react';
+import About from './components/About.jsx';
+import Contact from './components/Contact.jsx';
+import Hero from './components/Hero.jsx';
+import Nav from './components/Nav.jsx';
+import Work from './components/Work.jsx';
+import { useReveal } from './hooks/useReveal.js';
 
-function App() {
+export default function App() {
+  const pageRef = useRef(null);
+  useReveal(pageRef);
 
   return (
-    <>
-    <BrowserRouter>
-        <Routes>
-          {/* // http://localhost:3000/ */}
-          <Route path='/' element = {<HomeHeader /> }></Route>
-          {/* <Route path='/' element = { <HomeHeader />}></Route> */}
-
-        </Routes>
-      <FooterComponent/>  
-    </BrowserRouter>
-    <BrowserRouter>
-      <Routes>
-        {/* // http://localhost:3000/employees */}
-        <Route path='/employees' element = { <ListEmployeeComponents /> }></Route>
-        {/* // https://localhost:3000/add-employee */}
-        <Route path='/add-employee' element= {<EmployeeComponent/>}></Route>
-      </Routes>
-    </BrowserRouter>     
-    </>
-  )
+    <div ref={pageRef} className="page">
+      <a className="skip-link" href="#work">Skip to work</a>
+      <Nav />
+      <main>
+        <Hero />
+        <Work />
+        <About />
+        <Contact />
+      </main>
+    </div>
+  );
 }
-
-export default App
