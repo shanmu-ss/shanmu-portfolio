@@ -64,7 +64,8 @@ src/
   hooks/        useReveal · useActiveSection · useStageTilt · usePublicRepos
   styles/       tokens.css (design tokens) → base.css → one file per section
   lib/          small helpers
-api/            serverless now-playing endpoint (Spotify)
+api/            now-playing logic (Spotify) and its Vercel endpoint
+netlify/        the same endpoint as a Netlify Function
 scripts/        check-content.js · get-refresh-token.js
 public/         portrait.png · favicon.svg
 ```
@@ -98,8 +99,9 @@ To make it live:
    access. It prints a refresh token with the `user-read-currently-playing` scope.
 3. Add `SPOTIFY_REFRESH_TOKEN` to `.env` for local development — the Vite dev
    server serves `/api/now-playing` itself (see `vite.config.js`).
-4. In production, deploy `api/now-playing.js` as a serverless function (Vercel picks
-   up `api/` automatically; Netlify/Cloudflare need a small adapter) and set the
-   three variables in the hosting dashboard. Never commit them.
+4. In production, Netlify deploys `netlify/functions/now-playing.js` at
+   `/api/now-playing` (`api/now-playing.js` is the Vercel equivalent). Add the three
+   variables in Netlify under Project configuration → Environment variables, then
+   redeploy. Never commit them.
 5. If the function is hosted somewhere other than the site, set
    `VITE_NOW_PLAYING_URL` to its full URL in the site's build environment.

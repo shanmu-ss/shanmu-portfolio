@@ -40,9 +40,12 @@ export const experience = [
     org: 'Tech Mahindra',
     period: '3+ years',
     points: [
-      'Moved critical systems to Google Cloud, cutting costs by up to 72%',
-      'Automated server and network setup so it is repeatable: Terraform, Docker, Kubernetes, OpenShift',
-      'Built the pipelines that test and release software automatically: Tekton, Jenkins',
+      'Managed the full release pipeline for enterprise projects with Tekton, Jenkins, Terraform and GitHub',
+      'Modernised infrastructure by moving critical systems to Google Cloud, cutting costs by up to 72%',
+      'Automated setups on Docker, Kubernetes and OpenShift, with security built into every release (DevSecOps)',
+      'Built a Dataflow pipeline that streamlined how data is written to PostgreSQL',
+      'Kept systems healthy by tuning the monitoring tools: Splunk, Dynatrace and Grafana',
+      'Solved complex issues in Spring Boot services and proved out Cloud Build for building them',
     ],
   },
 ];
@@ -56,7 +59,7 @@ export const education = [
   {
     degree: 'B.E. Mechatronics Engineering',
     school: 'Kamaraj College of Engineering & Technology',
-    period: '2017 – 2021',
+    period: '2017 to 2021',
   },
 ];
 
@@ -83,7 +86,7 @@ export const certifications = [
     href: 'https://www.credential.net/959b13ba-238e-413c-90e7-cf489845f5f8?key=5b0d0791ab64fde45d8c216a172b50c85b89c9ead77a45af5a06b3b863b1af46',
   },
   {
-    name: 'Certified Developer – Associate',
+    name: 'Certified Developer Associate',
     issuer: 'AWS',
     href: 'https://www.credly.com/badges/fafe8c3a-c27d-46fd-aae2-9bf6d20f862e/public_url',
   },

@@ -168,7 +168,7 @@ export default function Work() {
               onClick={() => setExpanded((value) => !value)}
             >
               {expanded ? 'Show fewer' : `Show ${EXTRA_COUNT} more projects`}
-              <span aria-hidden="true">{expanded ? '−' : '+'}</span>
+              <span aria-hidden="true">{expanded ? '↑' : '↓'}</span>
             </button>
           ) : (
             <span />
