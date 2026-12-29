@@ -1,0 +1,10 @@
+# Netlify build settings, kept in the repo so deploys don't depend on
+# whatever the dashboard was set to for the previous site.
+
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  # Vite 8 needs Node 20.19+ or 22.12+
+  NODE_VERSION = "22"

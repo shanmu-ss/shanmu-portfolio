@@ -1,0 +1,24 @@
+:root {
+  /* Warm ink on beige paper. The contact band flips these (see contact.css). */
+  --ink: #15130f;
+  --ink-2: #3b3630; /* body copy */
+  --ink-3: #635c51; /* labels, secondary text */
+  --ink-4: #a59c8c; /* decoration only */
+  --paper: #f1e9da; /* the page */
+  --surface: #f9f5ec; /* cards and badges: a lighter sheet resting on the page */
+  --line: rgba(45, 35, 20, 0.17);
+  --shade: #d5c9b3; /* 3D extrusion + hard offset shadows */
+  --shade-soft: #e0d6c3;
+  --go: #1f9d55; /* availability / live */
+
+  --sans: 'Archivo', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --serif: 'Bodoni Moda', 'Didot', 'Bodoni MT', Georgia, serif;
+  --mono: 'IBM Plex Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace;
+  --name: 'Hanken Grotesk', 'Archivo', system-ui, sans-serif; /* my name, wherever it appears */
+
+  --gutter: clamp(20px, 6vw, 96px);
+  --max: 1240px;
+  --nav-h: 64px;
+  --section-y: clamp(72px, 11vh, 124px);
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}

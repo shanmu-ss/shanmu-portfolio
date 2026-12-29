@@ -1,0 +1,249 @@
+/* ---------- Reset ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+h1,
+h2,
+h3,
+p,
+ul,
+dl,
+dd {
+  margin: 0;
+}
+h1,
+h2,
+h3 {
+  font-size: inherit;
+  font-weight: inherit;
+}
+ul {
+  padding: 0;
+  list-style: none;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+[hidden] {
+  display: none !important;
+}
+::selection {
+  background: #15130f;
+  color: #f1e9da;
+}
+:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+/* ---------- Layout ---------- */
+.page {
+  position: relative;
+  overflow-x: hidden;
+  overflow-x: clip;
+}
+section[id] {
+  scroll-margin-top: var(--nav-h);
+}
+.wrap {
+  width: 100%;
+  max-width: calc(var(--max) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+.section {
+  padding-block: var(--section-y);
+}
+
+/* ---------- Type helpers ---------- */
+.eyebrow {
+  font: 600 11.5px/1.4 var(--sans);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.skip-link {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: 100;
+  padding: 10px 14px;
+  background: var(--ink);
+  color: var(--paper);
+  font: 600 12px var(--sans);
+  transform: translateY(-200%);
+}
+.skip-link:focus {
+  transform: none;
+}
+
+/* Layered shadows that read as extruded, monochrome 3D type.
+   Offsets are in em so the depth scales with the font size. */
+.extrude {
+  text-shadow:
+    0.008em 0.008em 0 var(--shade), 0.016em 0.016em 0 var(--shade),
+    0.024em 0.024em 0 var(--shade), 0.032em 0.032em 0 var(--shade),
+    0.04em 0.04em 0 var(--shade), 0.048em 0.048em 0 var(--shade),
+    0.056em 0.056em 0 var(--shade), 0.064em 0.064em 0 var(--shade),
+    0.072em 0.072em 0 var(--shade), 0.08em 0.08em 0 var(--shade),
+    0.088em 0.088em 0 var(--shade), 0.096em 0.096em 0 var(--shade),
+    0.104em 0.104em 0 var(--shade), 0.112em 0.112em 0 var(--shade);
+}
+.extrude--soft {
+  text-shadow:
+    0.007em 0.007em 0 var(--shade-soft), 0.014em 0.014em 0 var(--shade-soft),
+    0.021em 0.021em 0 var(--shade-soft), 0.028em 0.028em 0 var(--shade-soft),
+    0.035em 0.035em 0 var(--shade-soft), 0.042em 0.042em 0 var(--shade-soft),
+    0.049em 0.049em 0 var(--shade-soft);
+}
+
+/* ---------- Links & buttons ---------- */
+.link {
+  padding-bottom: 2px;
+  border-bottom: 1px solid currentColor;
+  font: 600 12px/1.4 var(--sans);
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  transition: opacity 0.2s ease;
+}
+.link:hover {
+  opacity: 0.55;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 18px;
+  border: 1px solid var(--ink);
+  border-radius: 100px;
+  background: transparent;
+  color: var(--ink);
+  font: 600 12px/1 var(--sans);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition:
+    background 0.25s ease,
+    color 0.25s ease,
+    transform 0.25s var(--ease),
+    box-shadow 0.25s var(--ease);
+}
+.btn:hover {
+  background: var(--ink);
+  color: var(--paper);
+  transform: translate(-2px, -2px);
+  box-shadow: 4px 4px 0 var(--shade);
+}
+.btn--solid {
+  background: var(--ink);
+  color: var(--paper);
+}
+.btn--solid:hover {
+  background: var(--paper);
+  color: var(--ink);
+}
+.btn--sm {
+  padding: 9px 14px;
+  font-size: 11px;
+}
+
+/* ---------- Section heading ---------- */
+.section-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px 40px;
+  margin-bottom: clamp(28px, 4vw, 48px);
+}
+.section-head__no {
+  display: block;
+  margin-bottom: 12px;
+  font: 500 12px/1 var(--mono);
+  letter-spacing: 0.08em;
+  color: var(--ink-3);
+}
+.section-head__title {
+  font: 600 clamp(38px, 6.4vw, 78px) / 0.92 var(--sans);
+  letter-spacing: -0.025em;
+  text-transform: uppercase;
+}
+.section-head__title > span {
+  display: block;
+}
+.section-head__note {
+  max-width: 36ch;
+  padding-bottom: 6px;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--ink-3);
+}
+
+/* ---------- Scroll reveal (see hooks/useReveal.js) ---------- */
+[data-reveal-ready] [data-reveal] {
+  opacity: 0;
+  transform: perspective(1000px) rotateX(12deg) translateY(26px);
+  transform-origin: 50% 100%;
+  transition:
+    opacity 0.8s var(--ease) var(--d, 0ms),
+    transform 0.8s var(--ease) var(--d, 0ms);
+}
+[data-reveal-ready] [data-reveal][data-shown] {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  [data-reveal-ready] [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
