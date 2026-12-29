@@ -33,7 +33,7 @@ export default [
   },
   {
     /* Serverless functions, helper scripts and Vite config run on Node, not in the browser */
-    files: ['api/**/*.js', 'scripts/**/*.js', 'vite.config.js'],
+    files: ['api/**/*.js', 'netlify/**/*.js', 'scripts/**/*.js', 'vite.config.js'],
     languageOptions: {
       globals: globals.node,
     },

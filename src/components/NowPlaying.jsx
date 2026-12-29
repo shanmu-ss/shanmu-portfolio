@@ -65,7 +65,7 @@ export default function NowPlaying() {
       {/* Vinyl: spins while music plays; album art is the record label */}
       <div className={cx('vinyl', live && 'is-spinning')}>
         {!offline && track.albumImageUrl ? (
-          <img src={track.albumImageUrl} alt={`Album art — ${track.album || track.title}`} />
+          <img src={track.albumImageUrl} alt={`Album art: ${track.album || track.title}`} />
         ) : (
           <div className="vinyl__label" />
         )}
@@ -86,7 +86,7 @@ export default function NowPlaying() {
 
         {offline ? (
           <p className="np__idle">
-            Nothing playing right now — the guitar is probably out of its case instead.
+            Nothing playing right now. The guitar is probably out of its case instead.
           </p>
         ) : (
           <>

@@ -13,7 +13,7 @@ export default function Nav() {
 
   return (
     <header className="nav">
-      <a href="#top" className="nav__brand" aria-label={`${profile.name} — back to top`}>
+      <a href="#top" className="nav__brand" aria-label={`${profile.name}, back to top`}>
         <span className="nav__brand-full">{profile.name}</span>
         <span className="nav__brand-short" aria-hidden="true">SP</span>
       </a>

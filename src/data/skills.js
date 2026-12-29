@@ -64,7 +64,7 @@ export const SKILL_GROUPS = [
     label: 'Monitoring',
     skills: [
       { id: 'prometheus', label: 'Prometheus' },
-      { id: 'grafana', label: 'Grafana' },
+      { id: 'grafana', label: 'Grafana', work: true },
     ],
   },
 ];
